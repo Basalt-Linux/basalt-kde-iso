@@ -5,3 +5,5 @@ VERSION="1.0 (KDE)"
 ID=basalt
 ID_LIKE=debian
 LOGO=basalt-logo
+HOME_URL="https://basaltlinux.gitlab.io"
+SUPPORT_URL="https://basaltlinux.gitlab.io"
