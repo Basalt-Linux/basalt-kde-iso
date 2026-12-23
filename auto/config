@@ -16,4 +16,5 @@ lb config noauto \
     --source false \
     --memtest none \
     --bootloaders "grub-pc grub-efi" \
+    --debootstrap-options "--include=ca-certificates" \
     "${@}"
