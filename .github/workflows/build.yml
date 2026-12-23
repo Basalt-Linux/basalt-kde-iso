@@ -17,20 +17,6 @@ jobs:
           apt-get install -y live-build ca-certificates curl
       - name: Configure
         run: lb config
-      - name: Fetch Basalt packages
-        run: |
-          rm -f config/archives/basalt.list.chroot config/archives/basalt.list.binary
-          mkdir -p config/packages.chroot
-          cd config/packages.chroot
-          base=https://basalt-apt-repo-c560e6.gitlab.io/pool/main
-          curl -fLO $base/b/basalt-artwork/basalt-artwork_2.0_all.deb
-          curl -fLO $base/b/basalt-branding/basalt-branding_2.0_all.deb
-          curl -fLO $base/b/basalt-default-settings/basalt-default-settings_2.0_all.deb
-          curl -fLO $base/b/basalt-grub-theme/basalt-grub-theme_2.0_all.deb
-          curl -fLO $base/b/basalt-kde-theme/basalt-kde-theme_2.0_all.deb
-          curl -fLO $base/b/basalt-plymouth-theme/basalt-plymouth-theme_2.0_all.deb
-          curl -fLO $base/c/calamares-settings-basalt/calamares-settings-basalt_2.0_all.deb
-          ls -lh
       - name: Build
         run: lb build
       - name: Upload build log
