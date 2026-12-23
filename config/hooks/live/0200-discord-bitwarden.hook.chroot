@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+# Discord and Bitwarden ship official .deb packages only; neither is in Debian.
+cd /tmp
+curl -fL "https://discord.com/api/download?platform=linux&format=deb" -o discord.deb
+curl -fL "https://vault.bitwarden.com/download/?app=desktop&platform=linux&variant=deb" -o bitwarden.deb
+test "$(dpkg-deb -f discord.deb Package)" = "discord"
+test "$(dpkg-deb -f bitwarden.deb Package)" = "bitwarden"
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y ./discord.deb ./bitwarden.deb
+rm -f discord.deb bitwarden.deb
