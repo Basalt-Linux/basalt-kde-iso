@@ -10,4 +10,5 @@ lb config noauto \
     --iso-publisher "Basalt Linux" \
     --iso-volume "Basalt Linux KDE" \
     --memtest none \
+    --bootloaders "grub-pc grub-efi" \
     "${@}"
