@@ -19,7 +19,7 @@ jobs:
         run: lb config
       - name: Fetch Basalt packages
         run: |
-          rm -f config/archives/basalt.list.chroot
+          rm -f config/archives/basalt.list.chroot config/archives/basalt.list.binary
           mkdir -p config/packages.chroot
           cd config/packages.chroot
           base=https://basalt-apt-repo-c560e6.gitlab.io/pool/main
