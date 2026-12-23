@@ -14,6 +14,7 @@ lb config noauto \
     --iso-publisher "Basalt Linux" \
     --iso-volume "Basalt Linux KDE 1.0" \
     --checksums sha256 \
+    --compression xz \
     --source false \
     --memtest none \
     --bootloaders "grub-pc grub-efi" \
