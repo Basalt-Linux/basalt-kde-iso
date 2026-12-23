@@ -14,7 +14,7 @@ jobs:
       - name: Install live-build
         run: |
           apt-get update
-          apt-get install -y live-build ca-certificates
+          apt-get install -y live-build ca-certificates curl
       - name: Configure
         run: lb config
       - name: Fetch Basalt packages
