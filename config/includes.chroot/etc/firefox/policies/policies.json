@@ -1,0 +1,33 @@
+{
+  "policies": {
+    "Homepage": {
+      "URL": "https://basaltlinux.gitlab.io",
+      "Locked": false,
+      "StartPage": "homepage"
+    },
+    "DisplayBookmarksToolbar": "always",
+    "Bookmarks": [
+      {
+        "Title": "Basalt Linux",
+        "URL": "https://basaltlinux.gitlab.io",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "Discord",
+        "URL": "https://discord.gg/7ZqznvHU3a",
+        "Placement": "toolbar"
+      },
+      {
+        "Title": "SourceForge",
+        "URL": "https://sourceforge.net/projects/basalt-linux/",
+        "Placement": "toolbar"
+      }
+    ],
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
+      }
+    }
+  }
+}
