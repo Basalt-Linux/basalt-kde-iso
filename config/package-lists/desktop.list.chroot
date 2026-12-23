@@ -1,13 +1,9 @@
 kde-plasma-desktop
 sddm
 dolphin
-dolphin-plugins
 konsole
-firefox
-firefox-l10n-ur
+firefox-esr
 plasma-discover
-plasma-discover-backend-flatpak
-flatpak
 plasma-nm
 plasma-pa
 bluedevil
