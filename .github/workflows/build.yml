@@ -3,6 +3,9 @@ name: Build ISO
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,7 +17,7 @@ jobs:
       - name: Install live-build
         run: |
           apt-get update
-          apt-get install -y live-build ca-certificates curl
+          apt-get install -y live-build ca-certificates curl mktorrent
       - name: Configure
         run: lb config
       - name: Build
@@ -31,6 +34,18 @@ jobs:
           ls -lh *.iso
           mv live-image-amd64.hybrid.iso basalt-linux-1.0-kde-amd64.iso
           sha256sum basalt-linux-1.0-kde-amd64.iso > basalt-linux-1.0-kde-amd64.iso.sha256
+      - name: Make torrent
+        run: |
+          mktorrent -a udp://tracker.opentrackr.org:1337/announce -a udp://open.tracker.cl:1337/announce -w "https://github.com/Basalt-Linux/basalt-kde-iso/releases/download/v1.0/basalt-linux-1.0-kde-amd64.iso" -o basalt-linux-1.0-kde-amd64.iso.torrent basalt-linux-1.0-kde-amd64.iso
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Basalt Linux 1.0 KDE
+          files: |
+            basalt-linux-1.0-kde-amd64.iso
+            basalt-linux-1.0-kde-amd64.iso.sha256
+            basalt-linux-1.0-kde-amd64.iso.torrent
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
@@ -38,4 +53,5 @@ jobs:
           path: |
             basalt-linux-1.0-kde-amd64.iso
             basalt-linux-1.0-kde-amd64.iso.sha256
+            basalt-linux-1.0-kde-amd64.iso.torrent
           if-no-files-found: error
