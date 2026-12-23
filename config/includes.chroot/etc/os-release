@@ -1,0 +1,7 @@
+PRETTY_NAME="Basalt Linux"
+NAME="Basalt Linux"
+VERSION_ID="13"
+VERSION="13 (KDE)"
+ID=basalt
+ID_LIKE=debian
+HOME_URL="https://basaltlinux.gitlab.io/"

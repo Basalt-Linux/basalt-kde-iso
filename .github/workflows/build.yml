@@ -1,10 +1,27 @@
 name: Build ISO
-on: [workflow_dispatch]
+
+on:
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: debian:trixie
+    container:
+      image: debian:trixie
+      options: --privileged
     steps:
       - uses: actions/checkout@v4
-      - run: apt-get update && apt-get install -y live-build
-      - run: ./build.sh
+      - name: Install live-build
+        run: |
+          apt-get update
+          apt-get install -y live-build
+      - name: Configure
+        run: lb config
+      - name: Build
+        run: lb build
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: basalt-kde-iso
+          path: "*.iso"
+          if-no-files-found: error
