@@ -3,3 +3,12 @@ network-manager
 pipewire
 wireplumber
 pipewire-pulse
+bluez
+xdg-user-dirs
+fonts-noto
+fonts-noto-color-emoji
+live-boot
+live-config
+live-config-systemd
+plymouth
+plymouth-themes

@@ -2,13 +2,18 @@
 set -e
 
 lb config noauto \
+    --mode debian \
     --distribution trixie \
+    --architectures amd64 \
+    --binary-images iso-hybrid \
     --archive-areas "main contrib non-free non-free-firmware" \
     --debian-installer none \
-    --bootappend-live "boot=live components quiet splash" \
+    --bootappend-live "boot=live components quiet splash username=basalt hostname=basalt" \
     --iso-application "Basalt Linux" \
     --iso-publisher "Basalt Linux" \
-    --iso-volume "Basalt Linux KDE" \
+    --iso-volume "Basalt Linux KDE 1.0" \
+    --checksums sha256 \
+    --source false \
     --memtest none \
     --bootloaders "grub-pc grub-efi" \
     "${@}"

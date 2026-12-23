@@ -14,14 +14,20 @@ jobs:
       - name: Install live-build
         run: |
           apt-get update
-          apt-get install -y live-build
+          apt-get install -y live-build ca-certificates
       - name: Configure
         run: lb config
       - name: Build
         run: lb build
+      - name: Rename ISO
+        run: |
+          mv live-image-amd64.hybrid.iso basalt-linux-1.0-kde-amd64.iso
+          sha256sum basalt-linux-1.0-kde-amd64.iso > basalt-linux-1.0-kde-amd64.iso.sha256
       - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
-          name: basalt-kde-iso
-          path: "*.iso"
+          name: basalt-linux-1.0-kde-amd64
+          path: |
+            basalt-linux-1.0-kde-amd64.iso
+            basalt-linux-1.0-kde-amd64.iso.sha256
           if-no-files-found: error
